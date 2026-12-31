@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operating systems · 35 video lessons</title>
+<style>
+body{margin:0;background:#0a1020;color:#fff;font:17px/1.4 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 20px;font-weight:700}header span{color:#ffd166}
+main{display:flex;gap:20px;padding:0 20px 20px;align-items:flex-start}
+#player{flex:1;position:sticky;top:12px;min-width:0}
+video{display:block;width:100%;max-height:82vh;background:#000;border-radius:14px}
+#now{font-size:22px;margin:12px 0}
+nav{width:360px}
+h2{font-size:15px;color:#8fd0ff;margin:18px 0 8px}h2:first-child{margin-top:0}
+button{display:flex;gap:10px;width:100%;margin:0 0 6px;padding:10px 12px;text-align:left;font:inherit;color:#fff;background:#17234a;border:2px solid #2a3760;border-radius:10px;cursor:pointer}
+button b{min-width:24px;color:#ffd166}button.on{border-color:#ffd166;background:#2b3766}
+.step{font:inherit;color:#fff;background:#17234a;border:2px solid #3a57b0;border-radius:10px;padding:8px 16px;cursor:pointer}
+@media(max-width:800px){main{flex-direction:column;align-items:stretch}#player{position:static}nav{width:auto}}
+</style></head><body>
+<header><div>Operating systems · 35 video lessons</div><span>Ashish Mhulheema</span></header>
+<main>
+<section id="player"><video id="v" controls preload="metadata" playsinline></video><div id="now"></div>
+<button class="step" id="prev" style="display:inline;width:auto">◀ Previous</button> <button class="step" id="next" style="display:inline;width:auto">Next ▶</button></section>
+<nav>
+<h2>Computer basics</h2>
+<button data-file="01-hardware-and-software.mp4"><b>1</b>Hardware and software</button>
+<button data-file="02-cpu-memory-disk.mp4"><b>2</b>CPU, memory and disk</button>
+<button data-file="03-files-and-programs.mp4"><b>3</b>Files, folders and programs</button>
+<h2>Foundations</h2>
+<button data-file="04-what-an-os-does.mp4"><b>4</b>What an operating system does</button>
+<button data-file="05-modes-and-system-calls.mp4"><b>5</b>Two modes and system calls</button>
+<button data-file="06-booting-and-kernels.mp4"><b>6</b>Booting and kernel designs</button>
+<h2>Processes and threads</h2>
+<button data-file="07-what-is-a-process.mp4"><b>7</b>What a process is</button>
+<button data-file="08-states-and-switching.mp4"><b>8</b>States and context switches</button>
+<button data-file="09-fork-and-exec.mp4"><b>9</b>Creating processes: fork and exec</button>
+<button data-file="10-threads.mp4"><b>10</b>Threads</button>
+<button data-file="11-ipc.mp4"><b>11</b>How processes talk</button>
+<h2>CPU scheduling</h2>
+<button data-file="12-measuring-a-schedule.mp4"><b>12</b>Measuring a schedule</button>
+<button data-file="13-fcfs-sjf-srtf.mp4"><b>13</b>FCFS, SJF and SRTF</button>
+<button data-file="14-round-robin.mp4"><b>14</b>Round robin</button>
+<button data-file="15-priorities.mp4"><b>15</b>Priorities and feedback queues</button>
+<h2>Synchronisation</h2>
+<button data-file="16-race-conditions.mp4"><b>16</b>Race conditions</button>
+<button data-file="17-locks.mp4"><b>17</b>Locks</button>
+<button data-file="18-semaphores.mp4"><b>18</b>Semaphores</button>
+<button data-file="19-classic-problems.mp4"><b>19</b>Three classic problems</button>
+<button data-file="20-monitors.mp4"><b>20</b>Monitors and condition variables</button>
+<h2>Deadlock</h2>
+<button data-file="21-how-deadlock-happens.mp4"><b>21</b>How deadlock happens</button>
+<button data-file="22-preventing-deadlock.mp4"><b>22</b>Preventing deadlock</button>
+<button data-file="23-bankers-algorithm.mp4"><b>23</b>The banker's algorithm</button>
+<button data-file="24-detecting-deadlock.mp4"><b>24</b>Detecting and recovering</button>
+<h2>Main memory</h2>
+<button data-file="25-addresses-and-allocation.mp4"><b>25</b>Addresses and allocation</button>
+<button data-file="26-paging.mp4"><b>26</b>Paging</button>
+<button data-file="27-tlb.mp4"><b>27</b>The TLB and bigger tables</button>
+<h2>Virtual memory</h2>
+<button data-file="28-demand-paging.mp4"><b>28</b>Demand paging</button>
+<button data-file="29-page-replacement.mp4"><b>29</b>Page replacement</button>
+<button data-file="30-thrashing.mp4"><b>30</b>Thrashing</button>
+<h2>Storage, files and protection</h2>
+<button data-file="31-devices.mp4"><b>31</b>Talking to devices</button>
+<button data-file="32-disk-scheduling.mp4"><b>32</b>Disk scheduling</button>
+<button data-file="33-file-storage.mp4"><b>33</b>How files are stored</button>
+<button data-file="34-crashes.mp4"><b>34</b>Surviving crashes</button>
+<button data-file="35-protection-and-vms.mp4"><b>35</b>Protection and virtual machines</button>
+</nav>
+</main>
+<script>
+const items = [...document.querySelectorAll('nav button')], v = document.getElementById('v');
+let at = 0;
+function open(i, play) {
+  at = Math.max(0, Math.min(items.length - 1, i));
+  items.forEach((b, j) => b.classList.toggle('on', j === at));
+  v.src = items[at].dataset.file;
+  document.getElementById('now').textContent = 'Lesson ' + items[at].textContent.trim().replace(/^(\d+)/, '$1 · ');
+  location.hash = at + 1;
+  if (play) { v.play().catch(() => {}); if (innerWidth <= 800) v.scrollIntoView(); }
+}
+items.forEach((b, i) => b.onclick = () => open(i, true));
+document.getElementById('prev').onclick = () => open(at - 1, true);
+document.getElementById('next').onclick = () => open(at + 1, true);
+v.onended = () => { if (at < items.length - 1) open(at + 1, true); };
+open((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+</script>
+</body></html>
